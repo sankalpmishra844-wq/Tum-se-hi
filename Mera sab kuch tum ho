@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(270deg, #ff5f9e, #ff85b3, #ffb3d9);
+  background-size: 600% 600%;
+  animation: bgMove 8s ease infinite;
+  overflow: hidden;
+}
+
+@keyframes bgMove {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.box {
+  background: white;
+  padding: 35px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+button {
+  padding: 12px 25px;
+  margin: 10px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+#yes { background-color: #ff69b4; color: white; }
+#no { background-color: #aaa; color: white; position: relative; }
+
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h1>Will you be my Valentine, Nirmayeee? 💖</h1>
+  <button id="yes">Yes ❤️</button>
+  <button id="no">No 😜</button>
+</div>
+
+<script>
+// No button bhagta hua
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+  noBtn.style.position = "absolute";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+// Yes button logic
+document.getElementById("yes").addEventListener("click", () => {
+  document.body.innerHTML = `
+    <div style="width:100%; height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; background:#000;">
+      <h1 style="color:#fff; text-align:center; margin-bottom:20px;">
+        For you, Nirmayeee 💕
+      </h1>
+      <iframe width="560" height="315"
+        src="https://www.youtube.com/embed/Cb6wuzOurPc?autoplay=1"
+        title="YouTube video player"
+        frameborder="0"
+        allow="autoplay; encrypted-media"
+        allowfullscreen>
+      </iframe>
+    </div>
+  `;
+});
+</script>
+
+</body>
+</html>
